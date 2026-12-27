@@ -38,7 +38,9 @@ It presses keys on the TV, so nobody should be watching. By hand:
 
 - **`Graphics: 0` in `meminfo` can be false.** On our chip, pictures in graphics memory do not appear there, so moving a picture there looks like a
   saving when it is not. Add "Total GPU memory usage" from `gfxinfo` and `IonTotalUsed` from `/proc/meminfo`, if your TV has it.
-- **"Janky frames" depends on what you pressed.** Compare the same keys. Look at the 50th, 90th and 99th percentile, and at "gpu percentile".
+- **The "Janky frames" percentage cannot compare two builds.** The same build gave 1% and 36% within an hour, with the same keys and the same
+  number of pictures. Once one picture waits in the queue, the next ones wait too and all count as late, yet they still arrive 60 times a
+  second. Compare "Total frames rendered" and "gpu percentile" for the same keys.
 - **Totals of about 38 ms during a fade** were pictures waiting in a queue at a steady 60 per second, not stutter.
 - **The first use after an install is always slow.** Android clears the app's compiled drawing programs. For us that cost about 170 ms once.
 - **A rebuilt app and an app that ran for two days are not comparable.** Restart both, or wait.
@@ -48,11 +50,12 @@ It presses keys on the TV, so nobody should be watching. By hand:
 
 ### One flag repainted the whole screen
 
-Half of all pictures were late (52%) when moving along the dock, although only one small tile changed. In a parent with
+Moving along the dock was slow, although only one small tile changed. In a parent with
 `clipChildren="false"`, Android 11 cannot tell how far a child draws, so it repaints **everything** each time.
 
-The fix: let the containers clip, and give them padding, so that a growing tile and its shadow still fit. Late pictures went from 52% to about 1%, the
-typical time for one picture from 18 to 8 ms, and memory fell as well.
+The fix: let the containers clip, and give them padding, so that a growing tile and its shadow still fit. On a move
+along the dock, the slowest tenth of the pictures took 10 to 12 ms to draw instead of 19 to 20 ms, and the wait for a free buffer fell from
+about 12 ms to under 3 ms (`atrace`, one key at a time). At 60 pictures per second there are 16.7 ms for each. Memory fell as well.
 
 To see it on your TV, switch this on, restart the app, and press a key. What flashes is what was repainted. Set it to `false` afterwards.
 

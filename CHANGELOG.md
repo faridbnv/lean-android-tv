@@ -3,9 +3,16 @@
 Versions before 3.4.2 were never published. They are listed so that you can see what was tried and why. "The TV" is a TCL S450G with
 Android 11 and 2 GB of memory. The launcher began as [CleanYourTV](https://github.com/Gathin23/cleanyourtv) 3.1.
 
+## 3.4.3
+
+- Pressing Home from two rows down, or Down and Up very quickly, no longer leaves the lower apps on top of For you
+- The colour of a lower app no longer stays over the large picture and its title after you go down from the dock and up again
+- The guides no longer judge smoothness by the share of late pictures. The same build gave 1% and 36% within an hour, with the same number
+  of pictures drawn
+
 ## 3.4.2: the first public version
 
-The same launcher as 3.4.1, made ready for other people's TVs. **It has not been installed on the TV yet**: it builds and its tests pass.
+The same launcher as 3.4.1, made ready for other people's TVs. Installed on the TV on the day it was published.
 
 - Neutral settings. Your own go in `launcher/personal`, outside git
 - `devices/` with starting points for the TCL, and for Chromecasts from CleanYourTV's contributors
@@ -36,7 +43,7 @@ The same launcher as 3.4.1, made ready for other people's TVs. **It has not been
 
 ## 3.3.1
 
-- Moving along the dock no longer repaints the whole screen. Late pictures went from 52% to about 1%, the typical time for one from 18 to 8 ms
+- Moving along the dock no longer repaints the whole screen. The slowest tenth of the pictures took 10 to 12 ms to draw instead of 19 to 20 ms
 
 ## 3.3.0
 

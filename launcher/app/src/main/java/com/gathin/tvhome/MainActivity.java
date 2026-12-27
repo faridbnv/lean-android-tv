@@ -1584,7 +1584,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             int dy = decoratedTop - grid.getPaddingTop();
             // A 1px mismatch used to start a scroll on every dock move. Only scroll when the row is
             // actually off; reduced motion does it in one jump so it does not fight the highlight.
-            boolean scroll = !singleRow && Math.abs(dy) > (int) (8 * density);
+            boolean scroll = !singleRow && (stopStaleScroll() ? dy != 0 : Math.abs(dy) > (int) (8 * density));
             if (scroll) {
                 if (!animations || reducedMotion) grid.scrollBy(0, dy);
                 else grid.smoothScrollBy(0, dy);
@@ -1623,9 +1623,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         int dy = dock.getTop() - Math.round((bandTopDp + 15 - 8) * density);
         int overflow = item.getBottom() - dy + pad - grid.getHeight();
         if (overflow > 0) dy += overflow;
+        if (dy == 0) stopStaleScroll();
         if (dy <= 0) return false;
         if (!animations || reducedMotion) grid.scrollBy(0, dy);
         else grid.smoothScrollBy(0, dy);
+        return true;
+    }
+
+    /**
+     * Stops a scroll that was started for the tile focused before this one. Down then Up at once, or Home from two rows
+     * down, focuses the dock before that scroll has moved it: the dock seems in place and is then carried off, under
+     * For you. focusTile's own scroll (pendingFocusScroll) goes on.
+     */
+    private boolean stopStaleScroll() {
+        if (pendingFocusScroll != null || grid.getScrollState() != RecyclerView.SCROLL_STATE_SETTLING) return false;
+        grid.stopScroll();
         return true;
     }
 
@@ -1944,10 +1956,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     private void hideHero() {
-        if (!heroShown) return;
         stopAmbientAnimation();
-        hero.animate().cancel();
         ambient.animate().cancel();
+        // Not heroShown alone: the glow is also on without the hero (showGlowOnly), or half faded after onPause.
+        if (!heroShown && ambient.getAlpha() == 0f) return;
+        hero.animate().cancel();
         heroArt.animate().cancel();
         heroShown = false;
         if (animations && !reducedMotion) {
