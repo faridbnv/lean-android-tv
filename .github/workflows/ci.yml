@@ -25,4 +25,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r tools/requirements.txt
       - name: Tool and link tests
-        run: python -m unittest discover -s tests
+        env:
+          PYTHONPATH: tests
+        # One process per file, four at a time: many of them wait for a pretend TV.
+        run: ls tests/test_*.py | xargs -n 1 -P 4 python -m unittest
