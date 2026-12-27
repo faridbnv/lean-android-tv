@@ -82,7 +82,7 @@ See also [the numbers that mislead](MEMORY-AND-SPEED.md#numbers-that-mislead).
 | Android's "running low" signal comes with much memory free | Look at the free memory yourself |
 | Dropping pictures to save memory makes every return to Home slow | Drop only when it is really tight |
 | The screensaver in its own process crashes on Android 11 | Same process |
-| From SDK 30, apps cannot see other apps without `<queries>` or `QUERY_ALL_PACKAGES` | Declare it. `check` with an app that has no tile |
+| From SDK 30, apps cannot see other apps without `<queries>` or `QUERY_ALL_PACKAGES` | Declare it, and test with an app that has no tile |
 | Drawing 4K pictures for a 1080p interface | Load the size you show |
 | Text set to one direction: titles in other scripts look broken | Let the first strong letter decide |
 | Old time-zone data on a TV can show the wrong hour for places that changed their rules | Compare with a phone. Choose another zone with the same time |

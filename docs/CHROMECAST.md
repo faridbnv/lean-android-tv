@@ -41,7 +41,7 @@ adb connect 192.168.1.50:41000
 adb tcpip 5555
 ```
 
-After that `tools/tv.py` works. Port 5555 closes at every restart, and Wireless debugging switches itself off too: switch it on again,
+After that `tools/tv.py` works. The TV asks once more, because the tool has a key of its own. Port 5555 closes at every restart, and Wireless debugging switches itself off too: switch it on again,
 connect, and repeat `adb tcpip 5555`. The address can change after a restart; `adb mdns services` shows it. With an Ethernet
 adapter, Wireless debugging may refuse to stay on: unplug it while pairing.
 
@@ -54,7 +54,7 @@ otherwise the wizard takes Home. After the next restart, phones then say "Untrus
 
 | Choice | You get | You lose |
 | --- | --- | --- |
-| **A. Only switch things off** ([keep-casting list](../devices/google-chromecast-gtv-4k/debloat-keep-cast.txt)) | Less running, casting works, nothing risky | Google's Home stays |
+| **A. Only switch things off** ([keep-casting list](../devices/google-chromecast-gtv-4k/debloat-keep-cast.txt)) | Less running, casting works, least risk | Google's Home stays |
 | **B. New Home, no phone casting** (full list) | The new launcher everywhere | Casting from phones, after a restart |
 | **C. New Home and an app that repairs casting at each start** | Both, according to one report on the HD, with [Cast Fix](https://github.com/thayford/castfix) | One more app, which uses the device's own adb. Read its code first; we have not |
 | **D. New Home by redirect**: Google's Home stays on, `stock_home_redirect` sends you to the new one | Casting, and the new Home when you press Home | After a restart Google's Home shows until you press Home. Both launchers use memory |
@@ -81,9 +81,8 @@ Know how to reset the device with its button before you start.
 ## Settings to begin with
 
 [devices/google-chromecast-gtv-4k/config.xml](../devices/google-chromecast-gtv-4k/config.xml) leaves out Live TV and inputs, and maps the YouTube (190) and
-Netflix (191) buttons. The YouTube button does nothing once Google's Home is off; Netflix still worked on the HD and not on the
-Streamer. On the Streamer, both button helpers were reported to stop the
-sound keys from repeating while held. If you notice that, set `key_filter` to `false`; the mapped buttons then stop working.
+Netflix (191) buttons. The YouTube button does nothing once Google's Home is off; Netflix still worked on the HD, not on the
+Streamer. On the Streamer, both button helpers were reported to stop the sound keys from repeating while held. If you notice that, set `key_filter` to `false`; the mapped buttons then stop working.
 
 Then follow [PORTING.md](PORTING.md).
 
