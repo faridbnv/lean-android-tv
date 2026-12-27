@@ -1,0 +1,51 @@
+# Changes
+
+Versions before 3.4.2 were never published. They are listed so that you can see what was tried and why. "The TV" is a TCL S450G with
+Android 11 and 2 GB of memory. The launcher began as [CleanYourTV](https://github.com/Gathin23/cleanyourtv) 3.1.
+
+## 3.4.2: the first public version
+
+The same launcher as 3.4.1, made ready for other people's TVs. **It has not been installed on the TV yet**: it builds and its tests pass.
+
+- Neutral settings. Your own go in `launcher/personal`, outside git
+- `devices/` with starting points for the TCL, and for Chromecasts from CleanYourTV's contributors
+- The Solar Hijri date now follows its setting, `shamsi_date`, on Home and the screensaver. Off unless you switch it on
+- Guides for adapting it, for people and for AI assistants
+
+## 3.4.1
+
+- "Choose apps" became an icon beside the row's dots, and its page shows the apps' icons
+- Unfinished titles say how much time is left, and which episode
+- An app set to "Show more" may have up to three unfinished titles in the row
+- The page waits for the first complete list. Before, it could be missing apps right after Home had started
+
+## 3.4.0
+
+- Coming back to Home takes about 40 ms instead of 290 to 400 ms after a "running low" signal: Home no longer throws its tiles away
+- Home says when an app that was switched off is on again
+- A hint and "Restart app" for an app that was left twice within seconds
+- New layout for the large picture, with a lighter change from one to the next
+
+## 3.3.3
+
+- Square covers sit under the panel. Shadows are no longer cut
+
+## 3.3.2
+
+- No more hitch when moving from the dock into the row: the heading is drawn once while it grows
+
+## 3.3.1
+
+- Moving along the dock no longer repaints the whole screen. Late pictures went from 52% to about 1%, the typical time for one from 18 to 8 ms
+
+## 3.3.0
+
+- Pictures that are only shown live in graphics memory: about 8 MB less at rest, 14 to 28 MB less after browsing
+- A hidden Home keeps only what it needs to return at once
+
+## 3.2.0
+
+- New design: a large picture for the suggestion in focus, one row, a glass dock, a control panel and an amber edit mode
+- The screensaver with a daily photo, weather and what is playing
+- "Apps in For you" with categories for every app that shares suggestions. New apps start switched off
+- Settings pages with a live preview

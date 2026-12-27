@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chromecast with Google TV (4K and HD) and Google TV Streamer: a starting point, NOT tried by this repository.
+     Copy to launcher/personal/res/values/config.xml, then add your own values.
+     A list here replaces the whole list of the same name in launcher/app/src/main/res/values/config.xml. -->
+<resources>
+    <!-- No tuner and no HDMI inputs. -->
+    <string name="live_tv_package" translatable="false"></string>
+    <string-array name="hidden_apps">
+    </string-array>
+    <bool name="show_inputs_pill">false</bool>
+    <!-- The remote's YouTube and Netflix buttons, as CleanYourTV's contributors read them. They need HOME_KEY_SERVICE=1 or
+         INPUT_KEY_SERVICE=1 when you run launcher/build-and-install.sh. -->
+    <string-array name="app_keys" translatable="false">
+        <item>190:com.google.android.youtube.tv</item>
+        <item>191:com.netflix.ninja</item>
+    </string-array>
+</resources>

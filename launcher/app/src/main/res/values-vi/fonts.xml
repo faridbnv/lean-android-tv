@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bundled Inter is subset to Latin-1 and has no Vietnamese accented letters, so words would mix two fonts;
+     use the system's (#833). UiFont draws font_bold as the system family in bold. -->
+<resources>
+    <string name="font_body" translatable="false">sans-serif</string>
+    <string name="font_regular" translatable="false">sans-serif</string>
+    <string name="font_light" translatable="false">sans-serif-light</string>
+    <string name="font_extralight" translatable="false">sans-serif-thin</string>
+    <string name="font_medium" translatable="false">sans-serif-medium</string>
+    <string name="font_semibold" translatable="false">sans-serif-medium</string>
+    <string name="font_bold" translatable="false">sans-serif</string>
+</resources>

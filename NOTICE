@@ -1,0 +1,29 @@
+lean-android-tv
+Copyright 2026 the lean-android-tv contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), except for the parts below, which keep their own licences.
+
+1. CleanYourTV, https://github.com/Gathin23/cleanyourtv, commit fa1a2f00f2b7b12c83b3bc539d91f32f4b1d4dd8
+   Copyright (c) 2026 Gathin. MIT License, licenses/CleanYourTV-MIT.txt
+   The launcher (launcher/), the tools (tools/), their tests (tests/), docs/TROUBLESHOOTING.md and the Chromecast and
+   Google TV Streamer lists (devices/google-*) come from it. This repository changed the launcher a great deal: the
+   For you row, its suggestions and pictures, the control panel, the screensaver's photos and weather, the settings pages,
+   the edit mode and the graphics and memory work are new. CleanYourTV did not make, review or approve those changes.
+   Its licence file also names the Outfit typeface, which is not included here.
+
+2. The Now Playing reader: CleanXiaomiTV, https://github.com/majnioui/CleanXiaomiTV,
+   commit 5d371afffad6439daf9eae0a7f569ceb88e637cf. MIT License, licenses/Now-Playing-MIT.txt
+   Its focus and controls: Cosy TV, https://github.com/samipuro/tv-launcher,
+   commit ef4a3c041d6dc80956bdc60fddc7d8c2971aeadd. Copyright (c) 2026 Sami Puro. MIT License, licenses/Cosy-TV-MIT.txt
+
+3. Typefaces in launcher/app/src/main/res/font, SIL Open Font License 1.1:
+   Inter (launcher/FONT-LICENSE-INTER.txt) and Vazirmatn (launcher/FONT-LICENSE-VAZIRMATN.txt)
+
+4. The Gradle wrapper (launcher/gradlew, launcher/gradle/wrapper), Apache License 2.0.
+   AndroidX libraries are downloaded when you build, Apache License 2.0.
+
+While it runs, the screensaver shows Wikimedia Commons' Picture of the Day with each photo's own author and licence, and
+weather data by Open-Meteo.com (CC BY 4.0). No photo or weather data is part of this repository.
+
+TCL, Google, Chromecast, Android TV, YouTube, Netflix, Prime Video, Spotify and other names belong to their owners. This
+project is not connected with any of them.

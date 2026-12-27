@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Choose apps: three sliders. 14dp in For you's heading, its own size on the settings page. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.9" android:strokeLineCap="round"
+        android:pathData="M3,5.5H21M3,12H21M3,18.5H21" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12.7,5.5a2.8,2.8 0 1,0 5.6,0a2.8,2.8 0 1,0 -5.6,0ZM5.2,12a2.8,2.8 0 1,0 5.6,0a2.8,2.8 0 1,0 -5.6,0ZM11.2,18.5a2.8,2.8 0 1,0 5.6,0a2.8,2.8 0 1,0 -5.6,0Z" />
+</vector>

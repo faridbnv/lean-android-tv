@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The UI fonts, looked up through these strings so a locale can swap in a system family (values-vi: #833).
+     Inter, one static weight per file, Latin only; Persian and Arabic come from Vazirmatn as Inter's fallback,
+     added in code by UiFont (layouts that can show such text set their typeface there too). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ReferenceType">
+    <string name="font_body" translatable="false">@font/inter_400</string>
+    <string name="font_regular" translatable="false">@font/inter_400</string>
+    <string name="font_light" translatable="false">@font/inter_300</string>
+    <string name="font_extralight" translatable="false">@font/inter_300</string>
+    <string name="font_medium" translatable="false">@font/inter_500</string>
+    <string name="font_semibold" translatable="false">@font/inter_600</string>
+    <string name="font_bold" translatable="false">@font/inter_700</string>
+</resources>

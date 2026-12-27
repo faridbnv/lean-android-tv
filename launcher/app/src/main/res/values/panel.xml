@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Control panel (concept B): short English labels for this private TCL variant. -->
+    <string name="panel_tv_settings" translatable="false">TV settings</string>
+    <string name="panel_open" translatable="false">Open</string>
+    <string name="panel_for_you" translatable="false">For you sources</string>
+    <string name="panel_toggle" translatable="false">Control panel</string>
+</resources>

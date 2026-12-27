@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Drawing of the Home screen">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1420"/><stop offset=".55" stop-color="#21405f"/><stop offset="1" stop-color="#c9825b"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#080b10" stop-opacity="0"/><stop offset="1" stop-color="#080b10" stop-opacity=".95"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <path d="M243 540 L590 150 L680 245 L760 170 L960 340 V540Z" fill="#16283b"/>
+  <rect width="960" height="540" fill="url(#dark)"/>
+  <g font-family="Inter,Helvetica,Arial,sans-serif" fill="#fff">
+    <text x="46" y="92" font-size="34" font-weight="600">Title of the suggestion</text>
+    <text x="46" y="120" font-size="15" opacity=".8">Name of the app · 47 min left</text>
+    <rect x="806" y="28" width="108" height="30" rx="15" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".25"/>
+    <text x="860" y="48" font-size="14" text-anchor="middle">20:30</text>
+    <text x="46" y="246" font-size="15" font-weight="600">For you</text>
+  </g>
+  <circle cx="112" cy="241" r="3" fill="#fff"/><circle cx="124" cy="241" r="3" fill="#fff" opacity=".4"/>
+  <g>
+    <rect x="44" y="258" width="206" height="116" rx="12" fill="#3b7a78" stroke="#fff" stroke-width="3"/>
+    <rect x="266" y="262" width="196" height="110" rx="11" fill="#7a5a86"/>
+    <rect x="478" y="262" width="196" height="110" rx="11" fill="#8a6a3c"/>
+  </g>
+  <rect x="24" y="392" width="912" height="118" rx="22" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".18"/>
+  <g font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#fff" text-anchor="middle">
+    <rect x="46" y="407" width="150" height="86" rx="12" fill="#2e4a6b"/><text x="121" y="455">Videos</text>
+    <rect x="225" y="407" width="150" height="86" rx="12" fill="#6b3440"/><text x="300" y="455">Films</text>
+    <rect x="405" y="407" width="150" height="86" rx="12" fill="#2f5c45"/><text x="480" y="455">Music</text>
+    <rect x="584" y="407" width="150" height="86" rx="12" fill="#5a4b7a"/><text x="659" y="455">Podcasts</text>
+    <rect x="764" y="407" width="150" height="86" rx="12" fill="#5c5c5c"/><text x="839" y="455">Photos</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English only so far; the launcher's other texts are translated. -->
+    <string name="np_listener" translatable="false">Home playback information</string>
+    <string name="np_listener_description" translatable="false">Show the current TV track and playback controls on Home. This implementation reads media sessions, not notification contents.</string>
+    <string name="np_open" translatable="false">Open player</string>
+    <string name="np_previous" translatable="false">Previous track</string>
+    <string name="np_next" translatable="false">Next track</string>
+    <string name="np_back" translatable="false">Skip back</string>
+    <string name="np_forward" translatable="false">Skip forward</string>
+    <string name="np_play" translatable="false">Play</string>
+    <string name="np_pause" translatable="false">Pause</string>
+    <string name="np_unavailable" translatable="false">This player control is no longer available</string>
+    <bool name="now_playing">true</bool>
+    <string name="edit_done" translatable="false">Done</string>
+    <string name="edit_reorder" translatable="false">Reorder apps</string>
+    <string name="edit_dock_title" translatable="false">Edit dock</string>
+    <string name="edit_app" translatable="false">app</string>
+    <string name="edit_moving" translatable="false">Moving %1$s</string>
+    <string name="edit_choose_move" translatable="false">OK: pick up an app · Back or Done: finish</string>
+    <string name="edit_moving_help" translatable="false">Arrows: move · OK or Back: place · Still editing until Done</string>
+    <string name="edit_choose_slot" translatable="false">Choose a dock place · OK: select · Back or Done: finish</string>
+    <string name="edit_choose_replacement" translatable="false">Choose its replacement · OK: apply · Back: previous step</string>
+    <string name="edit_choose_destination" translatable="false">Choose a dock place · OK: add · Back or Done: cancel</string>
+</resources>

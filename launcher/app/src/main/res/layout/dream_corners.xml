@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screensaver's lower corners (DreamExtras), 46dp in from the edges (title-safe): the photo's credit bottom
+     left, Now Playing bottom right. Left and right are physical, also in right-to-left layouts. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The photo's credit, which its licence asks for: present but quiet, tucked into the corner (still inside the
+         TV's 2.5% safe area). -->
+    <TextView
+        android:id="@+id/dreamCredit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|left"
+        android:layout_marginLeft="24dp"
+        android:layout_marginBottom="16dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="#66FFFFFF"
+        android:textSize="10sp"
+        android:fontFamily="@string/font_regular"
+        android:shadowColor="#99000000"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:visibility="gone" />
+
+    <!-- Now Playing while anything plays: the cover and the track as a card. -->
+    <LinearLayout
+        android:id="@+id/dreamNowPlaying"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|right"
+        android:layout_marginRight="46dp"
+        android:layout_marginBottom="40dp"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="20dp"
+            android:gravity="right"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/dreamTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="360dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:gravity="right"
+                android:textDirection="firstStrong"
+                android:textColor="#FFFFFFFF"
+                android:textSize="22sp"
+                android:fontFamily="@string/font_semibold"
+                android:shadowColor="#B3000000"
+                android:shadowDy="1"
+                android:shadowRadius="6" />
+
+            <TextView
+                android:id="@+id/dreamArtist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:maxWidth="360dp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="#D9FFFFFF"
+                android:textSize="16sp"
+                android:fontFamily="@string/font_regular"
+                android:shadowColor="#B3000000"
+                android:shadowDy="1"
+                android:shadowRadius="6" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/dreamCover"
+            android:layout_width="168dp"
+            android:layout_height="168dp"
+            android:elevation="12dp"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</merge>

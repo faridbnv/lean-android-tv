@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TCL S450G (Android TV 11): copy to launcher/personal/res/values/config.xml, then add your own values.
+     A list here replaces the whole list of the same name in launcher/app/src/main/res/values/config.xml. -->
+<resources>
+    <!-- TCL's Live TV app: offered in the Inputs menu, so not also as a tile. -->
+    <string name="live_tv_package" translatable="false">com.tcl.tv</string>
+    <string-array name="hidden_apps">
+        <item>com.tcl.tv</item>
+    </string-array>
+    <!-- The remote's Settings button. -->
+    <integer-array name="settings_key_scancodes">
+        <item>233</item>
+    </integer-array>
+    <integer-array name="settings_key_keycodes">
+        <item>4077</item>
+    </integer-array>
+    <!-- The remote's YouTube and Prime Video buttons: they open the apps although Google's home screen is off. -->
+    <string-array name="app_keys" translatable="false">
+        <item>scan:245:com.google.android.youtube.tv</item>
+        <item>scan:752:com.amazon.amazonvideo.livingroom</item>
+    </string-array>
+</resources>

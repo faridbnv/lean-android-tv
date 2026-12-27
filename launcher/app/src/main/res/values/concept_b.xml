@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Concept B design tokens (docs/CONCEPT-B-PLAN.md). Values come from the handoff's tokens.json, in dp at
+     density 2.0 (verified on the TV: 320 dpi). Ordinary focus is white; editing is always amber. -->
+<resources>
+    <color name="focus_ring">#F2FFFFFF</color>
+    <color name="edit_amber">#FFFFC24D</color>
+    <color name="glass_capsule">#4D0E0F14</color>
+    <!-- 72% (the design's menu glass) rather than its 48% panel glass until the frost wash sits behind the panel:
+         over bright hero art the lighter tint left the pill labels unreadable on the TV. -->
+    <color name="glass_panel">#B8101116</color>
+    <color name="glass_rim">#24FFFFFF</color>
+    <color name="control_rest">#2BFFFFFF</color>
+    <color name="ink_on_focus">#FF0D0E12</color>
+    <color name="pressed_fill">#FFD9DADE</color>
+    <color name="text_secondary">#CCFFFFFF</color>
+
+    <dimen name="ring_focus">1.5dp</dimen>
+    <dimen name="ring_edit">4dp</dimen>
+    <!-- Shadow depth of a focused tile, and while OK is held down. -->
+    <dimen name="tile_lift_z">12dp</dimen>
+    <dimen name="tile_pressed_z">5dp</dimen>
+</resources>

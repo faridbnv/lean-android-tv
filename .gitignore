@@ -1,0 +1,29 @@
+# Your own values: dock, coordinates, remote buttons (docs/PORTING.md)
+launcher/personal/
+
+# Keys, backups and reports of your TV: they hold serials, addresses, account names and what was watched
+tools/adbkey/
+backup/
+shots/
+work/
+traces/
+bench-results/
+*.keystore
+*.jks
+*.p12
+*.pem
+*.hprof
+resume-probe.json
+
+# Build products: everyone builds and signs their own
+tools/venv/
+__pycache__/
+launcher/.gradle/
+launcher/build/
+launcher/app/build/
+launcher/local.properties
+*.apk
+*.aab
+hs_err_pid*.log
+replay_pid*.log
+.DS_Store

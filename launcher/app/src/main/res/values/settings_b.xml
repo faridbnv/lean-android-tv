@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Concept B settings, menus and edit mode (private extension; English only, like panel.xml). -->
+<resources>
+    <string name="settings_dock_and_apps" translatable="false">Dock and apps</string>
+    <string name="settings_per_row" translatable="false">%1$d per row</string>
+    <string name="settings_for_you" translatable="false">For you</string>
+    <string name="settings_now_playing" translatable="false">Now Playing</string>
+    <string name="settings_appearance" translatable="false">Appearance</string>
+    <string name="settings_start_and_home" translatable="false">Start and home</string>
+    <string name="settings_reset" translatable="false">Reset</string>
+    <string name="settings_follow_theme_now" translatable="false">Nothing to reset: Home follows its theme.</string>
+    <string name="settings_leaves_home" translatable="false">Leaves Home</string>
+    <string name="settings_rows_below" translatable="false">Rows below the dock</string>
+    <string name="settings_editing" translatable="false">Editing</string>
+    <string name="settings_edit_dock_detail" translatable="false">Choose the app for each dock place.</string>
+    <string name="settings_reorder_detail" translatable="false">Move any app to another place.</string>
+    <string name="settings_layout" translatable="false">Layout</string>
+    <string name="settings_suggestions" translatable="false">Suggestions</string>
+    <string name="settings_cards_per_row" translatable="false">Cards per row</string>
+    <string name="settings_what_it_shows" translatable="false">What it shows</string>
+    <string name="settings_recently_opened" translatable="false">Recently opened</string>
+    <string name="settings_recently_opened_detail" translatable="false">Items you opened from this row, not watch history.</string>
+    <string name="settings_sources" translatable="false">Apps in For you</string>
+    <string name="settings_sources_none" translatable="false">No apps chosen yet.</string>
+    <string name="settings_for_you_note" translatable="false">Up to two pins and one recently opened item come first. The mix from your apps fills the rest.</string>
+    <string name="settings_for_you_off" translatable="false">For you is off: the dock and your apps only.</string>
+    <string name="settings_for_you_caption" translatable="false">%1$d suggestions, %2$d at a time, %3$d groups</string>
+    <string name="settings_for_you_summary" translatable="false">%1$d suggestions, %2$d at a time</string>
+    <string name="settings_motion" translatable="false">Motion</string>
+    <string name="settings_animations" translatable="false">Animations</string>
+    <string name="settings_wallpaper_art" translatable="false">Suggestions and photos</string>
+    <string name="settings_wallpaper_detail" translatable="false">Suggestion art while For you shows something, otherwise the screensaver’s daily photo.</string>
+    <string name="settings_wallpaper_soft" translatable="false">Soft colour</string>
+    <string name="settings_wallpaper_plain" translatable="false">Plain</string>
+    <string name="settings_minutes" translatable="false">%1$d minutes</string>
+    <string name="settings_one_hour" translatable="false">1 hour</string>
+    <string name="settings_never" translatable="false">Never</string>
+    <string name="settings_screensaver_after" translatable="false">Screensaver starts after</string>
+    <string name="settings_screensaver_after_detail" translatable="false">When the screensaver starts with no remote input.</string>
+    <string name="settings_screensaver_after_locked" translatable="false">Android has not allowed the launcher to change this yet.</string>
+    <string name="settings_default_home" translatable="false">Default home app</string>
+    <string name="sources_button" translatable="false">Choose apps</string>
+    <string name="sources_caption" translatable="false">Choose the apps, and how often each one shows.</string>
+    <string name="sources_only_sharing" translatable="false">Only apps that share rows with the TV can appear here. New ones start off.</string>
+    <string name="sources_app_caption" translatable="false">How often should its suggestions appear, and from which of its categories?</string>
+    <string name="edit_tag" translatable="false">Editing</string>
+    <string name="tile_restart" translatable="false">Restart app</string>
+    <string name="tile_restart_hint" translatable="false">%1$s stuck? Hold OK on its tile to restart it.</string>
+    <string name="apps_back_one" translatable="false">%1$s is on again</string>
+    <string name="apps_back_many" translatable="false">%1$d apps are on again</string>
+    <string name="apps_back_one_body" translatable="false">You had turned it off. App updates can undo that.</string>
+    <string name="apps_back_many_body" translatable="false">You had turned these off: %1$s. App updates can undo that.</string>
+    <string name="apps_back_all" translatable="false">Open Apps</string>
+    <string name="apps_back_ok" translatable="false">OK</string>
+    <string name="menu_pin" translatable="false">Pin</string>
+    <string name="menu_unpin" translatable="false">Unpin</string>
+    <string name="menu_hide" translatable="false">Hide</string>
+</resources>
