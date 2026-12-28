@@ -9,7 +9,7 @@ Android 11 and 2 GB of memory. The launcher began as [CleanYourTV](https://githu
   Google's own devices when the setup wizard is off. The question was tried on the TCL and on another Cast device, the repair on neither
 - Android 14: opening the player from Now playing no longer depends on whether that app is in the background
 - Android 14: "Restart app" did nothing, because Android no longer lets an app end another one. It now opens App info with a hint
-- CI starts the launcher on emulators with Android TV 8, 9, 11, 12, 13 and 14, and PORTING.md explains which version numbers matter
+- CI starts the launcher on emulators with Android TV 8, 9, 10, 11, 12, 13 and 14, and PORTING.md explains which version numbers matter
 
 ## 3.5.0
 

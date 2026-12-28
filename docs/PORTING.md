@@ -45,7 +45,7 @@ What differs on the TV, which the app looks up by itself:
 | Android 14 | "Restart app" opens the App info page, where you choose Force stop: Android no longer lets an app end another one |
 | Android 14 | Android no longer says that memory is running low, so Home keeps its pictures until it is itself in the background |
 
-Every change is started on emulators with Android TV 8, 9, 11, 12, 13 and 14 (`tests/emulator-smoke.sh`): Home comes up, takes keys and comes
+Every change is started on emulators with Android TV 8, 9, 10, 11, 12, 13 and 14 (`tests/emulator-smoke.sh`): Home comes up, takes keys and comes
 back from another app. That says nothing about speed, a maker's own changes, casting or a real remote.
 
 ## 2. Connect

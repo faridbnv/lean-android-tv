@@ -18,7 +18,9 @@ grep -q 'Status: ok' /tmp/start.txt || fail "Home did not start"
 sleep 8
 front() { adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -n 1; }
 front | grep -q "$PKG/.MainActivity" || fail "Home is not in front: $(front)"
-adb shell dumpsys accessibility | grep -q HomeKeyService || fail "the button helper is not running"
+# Asked of the activity manager: accessibility's own dump names a service only by its label on Android 8 and 9.
+adb shell dumpsys activity services $PKG > /tmp/services.txt
+grep -q 'ServiceRecord.*HomeKeyService' /tmp/services.txt || { cat /tmp/services.txt >&2; fail "the button helper is not running"; }
 # Along the dock, down, back up, the panel and out of it, a tile's menu and out of it.
 for key in DPAD_RIGHT DPAD_LEFT DPAD_DOWN DPAD_UP DPAD_UP BACK SETTINGS BACK MENU BACK; do
   adb shell input keyevent "KEYCODE_$key"; sleep 1
