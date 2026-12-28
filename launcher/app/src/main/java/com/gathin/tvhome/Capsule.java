@@ -27,14 +27,15 @@ final class Capsule {
     private final View divider;
     private final TextClock time;
     private final TextView date;
-    /** shamsi_date (config.xml): the Solar Hijri date after the Gregorian one. */
-    private final boolean shamsiDate;
+    /** Launcher settings, Date and calendars: either date, both, or none. */
+    private final boolean gregorianDate, shamsiDate;
     private boolean timeValid = true, editing, panelOpen, lowered;
     private NowPlaying.Track track;
     private String coverKey;
 
-    Capsule(Context context, FrameLayout root, boolean shamsiDate) {
+    Capsule(Context context, FrameLayout root, boolean gregorianDate, boolean shamsiDate) {
         this.context = context;
+        this.gregorianDate = gregorianDate;
         this.shamsiDate = shamsiDate;
         pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
@@ -161,7 +162,7 @@ final class Capsule {
 
     /** Re-reads today's date: called with the minute tick, on resume and when the TV's time or zone changes. */
     void refreshDate() {
-        String gregorian = DateFormat.format(context.getString(R.string.date_format_home), System.currentTimeMillis()).toString();
+        String gregorian = !gregorianDate ? "" : DateFormat.format(context.getString(R.string.date_format_home), System.currentTimeMillis()).toString();
         String shamsi = shamsiDate ? HomeDate.isolate(Shamsi.today()) : "";
         String text = HomeDate.compose(gregorian, shamsi);
         if (!TextUtils.equals(date.getText(), text)) date.setText(PersianText.styled(context, text, shamsi));

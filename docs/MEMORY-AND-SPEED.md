@@ -116,6 +116,12 @@ Each app decides when it shares something new. On our TV YouTube did so about ev
 day or only while open. Home sees a change within seconds and cannot ask for one. An app that you switched off, or that a task killer froze,
 shares nothing new.
 
+Apps share more than the row shows, so the launcher takes turns with what is there. Come back to Home after ten minutes or more, and what was on
+screen goes behind the rest of its app: first what you have not seen, then what you saw longest ago. Within ten minutes the row stays
+as you left it. Unfinished titles and pinned ones keep their places. This needs no timer, no internet and no extra reading, so it costs nothing while the
+TV is idle. The time is `TURN_MS` in `ShelfTurns.java`. An app that shares only a few titles repeats them sooner: switch on more of its
+categories in "Apps in For you".
+
 ## For developers
 
 - `atrace gfx view` or Perfetto show whether the main thread, the drawing thread or the graphics chip is late. Ours was always the chip.

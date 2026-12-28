@@ -92,6 +92,19 @@ public class HomeKeyService extends AccessibilityService {
     private boolean steppingOut;
     /** The bound helper, so the opt-in broadcast can arm it without waiting for a new connection. */
     private static HomeKeyService running;
+    private final Handler holds = new Handler(Looper.getMainLooper());
+    /** Back held for a second starts the screensaver, whichever app is in front. */
+    private final Screensaver.BackHold backHold = new Screensaver.BackHold(new RemoteKeys.Presses.Timer() {
+        @Override public void post(Runnable hold, long delayMs) { holds.postDelayed(hold, delayMs); }
+        @Override public void cancel(Runnable hold) { holds.removeCallbacks(hold); }
+    }, () -> Screensaver.start(this));
+
+    /** Whether every key passes here first; if not, Home follows a held Back itself. */
+    static boolean seesKeys() {
+        HomeKeyService service = running;
+        AccessibilityServiceInfo info = service == null ? null : service.getServiceInfo();
+        return info != null && (info.flags & AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS) != 0;
+    }
 
     @Override
     protected void onServiceConnected() {
@@ -148,6 +161,7 @@ public class HomeKeyService extends AccessibilityService {
             standbyExit = null;
         }
         if (gamepads != null) gamepads.stop();
+        holds.removeCallbacksAndMessages(null);
         if (consumeVolumeKeys) VolumeKeys.stop();
         super.onDestroy();
     }
@@ -258,16 +272,14 @@ public class HomeKeyService extends AccessibilityService {
                 && event.getKeyCode() != KeyEvent.KEYCODE_POWER && event.getKeyCode() != KeyEvent.KEYCODE_WAKEUP) {
             powerOnUntil = 0;
         }
+        backHold.follow(event.getKeyCode(), event.getAction(), event.getRepeatCount(), ClockScene.showing);
         if (consumeVolumeKeys && VolumeKeys.handle(this, event)) return true;
         // A scancode entry is more specific than any keycode, so it goes first.
         if (RemoteKeys.handle(this, event, inFront(appScancodes, frontAppScancodes, event.getScanCode()),
                 holdAppScancodes.get(event.getScanCode()))) return true;
         // The stock launcher handled the remote's Settings button; with it disabled the button does nothing.
         if (isSettingsKey(event)) {
-            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()
-                    && Screensaver.held(event.getDownTime(), event.getEventTime())) {
-                Screensaver.start(this);   // held: the screensaver now
-            } else if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                 // One panel everywhere: Home's own when Home is in front, the same panel over any other app.
                 Intent open = !settingsPanel ? SystemSettings.intent(this, Settings.ACTION_SETTINGS)
                         : MainActivity.inFront ? new Intent(this, MainActivity.class).setAction(MainActivity.ACTION_PANEL)

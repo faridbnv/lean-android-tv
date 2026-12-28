@@ -14,7 +14,8 @@ A plain Java Android app, about 700 KB when built, with two small AndroidX libra
 - **Edit mode**: everything amber, with a Done button, so nobody edits by accident.
 - **Two messages**: "… is on again" when an app you switched off is back, and a hint how to restart an app that you left twice within
   seconds.
-- **Screensaver**: [SCREENSAVER.md](SCREENSAVER.md).
+- **Date and calendars**: in Launcher settings. The Gregorian and the Persian calendar, for Home and the screensaver apart.
+- **Screensaver**: hold Back for one second. See [SCREENSAVER.md](SCREENSAVER.md).
 
 ## Where suggestions come from
 
@@ -28,7 +29,8 @@ To see what your apps share:
 tools/tv.py 'content query --uri content://android.media.tv/preview_program --projection package_name:title | head -20'
 ```
 
-This prints what is recommended in this household. Do not share it.
+This prints what is recommended in this household. Do not share it. Some TVs, ours too, answer "No result found" although there are
+suggestions: the shell may not read them there. The page "Apps in For you" shows which apps share something.
 
 ## Where things are
 
@@ -38,11 +40,11 @@ This prints what is recommended in this household. Do not share it.
 | Tiles, dock, saved order | `AppAdapter`, `Order`, `EditStage` |
 | Positions and sizes | `HomeGeometry` |
 | The row and the large picture | `ForYouShelf`, `ForYouHero`, `HeroImages`, `HeroScrim` |
-| Which suggestions, in what order | `ShelfReader` (reads), `SourceCatalog` (who shares what), `ShelfPicker` (chooses) |
+| Which suggestions, in what order | `ShelfReader` (reads), `SourceCatalog` (who shares what), `ShelfPicker` (chooses), `ShelfTurns` (whose turn it is) |
 | The page of apps | `ShelfSourcesDialog` |
 | Panel and capsule | `ControlPanel`, `PanelFocus`, `Capsule` |
 | What is playing | `NowPlaying`, `NowPlayingPanel`, `MediaListener` |
-| Settings pages | `LauncherSettingsActivity`, `SettingsSheet`, `HomeChoices` |
+| Settings pages | `LauncherSettingsActivity`, `SettingsSheet`, `HomeChoices`, `DatePreview` |
 | The remote's buttons | `HomeKeyService`, `InputKeyService`, `RemoteKeys`, `ServiceRepair` |
 | Memory | `MemoryTrimPolicy`, `GpuBitmaps`, `CacheFiles` |
 | All connections | `SafeHttps`: use nothing else |

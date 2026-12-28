@@ -1,6 +1,7 @@
 package com.gathin.tvhome;
 
 import android.service.dreams.DreamService;
+import android.view.KeyEvent;
 
 /**
  * Screensaver: the launcher's thin clock and both dates over a daily photo, with weather, the photo's credit and
@@ -20,6 +21,11 @@ public class ClockDream extends DreamService {
         setContentView(R.layout.dream_clock);
         scene = new ClockScene(getWindow().getDecorView());
         scene.useHomeWallpaper(this);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        return scene != null && scene.startedBy(event) || super.dispatchKeyEvent(event);
     }
 
     @Override

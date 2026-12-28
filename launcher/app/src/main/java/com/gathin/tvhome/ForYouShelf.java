@@ -71,6 +71,8 @@ final class ForYouShelf extends LinearLayout {
     private boolean active, reading, dirty = true, editing, closed, awake, lowered;
     /** The row's list has to be picked again on the next start: an item was opened, or a read came in unshown. */
     private boolean pickAgain;
+    /** One for the process, so Home rebuilt after a change in Launcher settings keeps the same suggestions. */
+    private static ShelfTurns turns;
     /** The provider's changes are followed for as long as For you is on, also behind another app (see watch). */
     private boolean watching;
     /** Without any change announced, the listings are read again after this long all the same. */
@@ -95,6 +97,7 @@ final class ForYouShelf extends LinearLayout {
         super(c); context = c; this.columns = columns; this.rowsBelowDock = rowsBelowDock; this.animate = animate;
         main = handler; this.host = host;
         perRow = ShelfReader.perRow(c);
+        if (turns == null) turns = new ShelfTurns(ShelfReader.prefs(c).getString(ShelfReader.SEEN, ""), SystemClock.elapsedRealtime());
         restScale = HomeGeometry.restScale(perRow, columns, rowsBelowDock);
         wakeScale = HomeGeometry.wakeScale(perRow, columns, rowsBelowDock);
         liftZ = getResources().getDimension(R.dimen.tile_lift_z);
@@ -227,7 +230,11 @@ final class ForYouShelf extends LinearLayout {
         setScaleX(restScale); setScaleY(restScale);
         float headingScale = HomeGeometry.headingScale(false, restScale);
         header.setScaleX(headingScale); header.setScaleY(headingScale);
-        getViewTreeObserver().addOnGlobalFocusChangeListener((before, now) -> setAwake(hasFocus()));
+        getViewTreeObserver().addOnGlobalFocusChangeListener((before, now) -> {
+            setAwake(hasFocus());
+            // A new list that waited while the owner was in the row.
+            if (pickAgain && !hasFocus()) main.post(() -> { if (active && pickAgain && !hasFocus()) apply(false); });
+        });
         // A publisher changed its rows: read again once they settle (apps write many rows in a burst), never by polling.
         observer = new ContentObserver(main) { @Override public void onChange(boolean selfChange) { reread(); } };
         apply(false);
@@ -287,8 +294,9 @@ final class ForYouShelf extends LinearLayout {
             showPhoto(); place(); return;
         }
         watch(true);
-        // The same list as when Home was left: only what the trip changed is picked again.
-        if (pickAgain) apply(false); else { bind(); place(); }
+        // The same list as when Home was left, unless the trip changed it or the next suggestions are due. With changed
+        // listings about to be read, those bring the next ones, so the row changes once and not twice.
+        if (pickAgain || !dirty && turns.due(SystemClock.elapsedRealtime())) apply(false); else { bind(); place(); }
         if (dirty || SystemClock.elapsedRealtime() - lastRead > READ_AGAIN_MS || items.isEmpty()) refresh();
     }
     /**
@@ -320,6 +328,7 @@ final class ForYouShelf extends LinearLayout {
     void stop() {
         main.removeCallbacks(settled);
         dirty |= reading;   // its result is dropped below: read again on the way back
+        ShelfReader.prefs(context).edit().putString(ShelfReader.SEEN, turns.save()).apply();
         active = false; generation++; reading = false; refreshAgain = false; forceNext = false; sourcesWanted = false; icons = null; images.pause();
         // Home is out of sight: what it shows stays (the hero's picture, the cards on screen, the band's frost), so
         // its return is instant; other hero pictures, other groups' thumbnails and other washes go.
@@ -369,10 +378,13 @@ final class ForYouShelf extends LinearLayout {
     /** Picks the row's list again; preserve: the owner changed it from a card, so focus stays on that item. */
     private void apply(boolean preserve) {
         pickAgain = false;
+        boolean turn = !preserve && turns.due(SystemClock.elapsedRealtime());
+        if (turn) turns.next(SystemClock.elapsedRealtime());
         List<ShelfPicker.Item> before = items;
         int group = page * perRow;
-        items = ShelfReader.select(context, data);
-        index = ShelfPicker.place(items, index < before.size() ? before.get(index).key() : "", index, perRow, preserve);
+        items = ShelfReader.select(context, data, turns);
+        // The next suggestions begin at the first group again.
+        index = ShelfPicker.place(items, index < before.size() ? before.get(index).key() : "", turn ? index % perRow : index, perRow, preserve);
         page = index / perRow;
         // Other cards under the owner's eyes fade in instead of jumping; the usual refresh changes none of them.
         if (animate && active && !preserve && !before.isEmpty() && !ShelfPicker.same(before, items, group, group + perRow)) {
@@ -380,7 +392,7 @@ final class ForYouShelf extends LinearLayout {
             strip.animate().alpha(1f).setDuration(260).start();
         }
         bind(); place();
-        if (preserve) focus(index);
+        if (preserve || strip.hasFocus()) focus(index);
     }
     private void bind() {
         boolean none = items.isEmpty();
@@ -408,7 +420,7 @@ final class ForYouShelf extends LinearLayout {
                 android.graphics.drawable.Drawable banner = banner(item.owner);
                 if (banner != null) art[i].setImageDrawable(banner); else art[i].setImageResource(R.drawable.ic_np_music);
             }
-            if (active) images.load(item, art[i]);
+            if (active) { images.load(item, art[i]); turns.shown(item); }
         }
         showHero();
     }

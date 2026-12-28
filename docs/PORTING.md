@@ -92,7 +92,7 @@ explained. A list replaces the **whole** list. The ones most people need:
 | `shamsi_date`, `lunar_date`, `locale` | Another calendar or language |
 | `reduced_motion` | `true` for a very weak graphics chip |
 
-Most other choices (columns, wallpaper, For you, screensaver time) can be changed on the TV, in Launcher settings.
+Most other choices (columns, wallpaper, For you, calendars, screensaver time) can be changed on the TV, in Launcher settings.
 
 ## 6. Build
 

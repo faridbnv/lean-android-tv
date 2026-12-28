@@ -27,6 +27,8 @@ final class ShelfReader {
     static boolean enabled(Context c) { return prefs(c).getBoolean(ENABLED, true); }
     /** Launcher settings: how many suggestions, how many cards at a time, and whether opened items come back. */
     static final String TOTAL = "total", PER_ROW = "per_row", RECENT_ON = "recently_opened";
+    /** What has been on screen (ShelfTurns.save). */
+    static final String SEEN = "seen";
     static int total(Context c) { return ShelfPicker.validTotal(prefs(c).getInt(TOTAL, ShelfPicker.DEFAULT_TOTAL)); }
     static int perRow(Context c) { return HomeGeometry.validPerRow(prefs(c).getInt(PER_ROW, 3)); }
     static boolean recentOn(Context c) { return prefs(c).getBoolean(RECENT_ON, true); }
@@ -248,8 +250,9 @@ final class ShelfReader {
             r.put("image", item.image); r.put("reason", item.reason); r.put("square", item.square); r.put("time", item.engagement); r.put("length", item.length); rows.put(r);
         } prefs(c).edit().putString(key, rows.toString()).apply(); } catch (Exception ignored) { }
     }
-    static List<ShelfPicker.Item> select(Context c, Result result) {
-        List<ShelfPicker.Item> recents = new ArrayList<>(), items = result.items;
+    /** Unfinished titles keep their places, the last watched first; only the apps' other suggestions take turns. */
+    static List<ShelfPicker.Item> select(Context c, Result result, ShelfTurns turns) {
+        List<ShelfPicker.Item> recents = new ArrayList<>(), items = turns.order(result.items);
         Map<String, Integer> weights = weights(c);
         Set<String> hidden = prefs(c).getStringSet("hidden", new HashSet<>());
         if (recentOn(c)) {

@@ -41,6 +41,9 @@ final class ClockScene {
     /** Deep, low-brightness glow colours; the glow is drawn at partial alpha on black. */
     private static final int[] PALETTE = {0xFF2B5CFF, 0xFF00A39A, 0xFF8A3FFC, 0xFFE0661B, 0xFFD6336C};
 
+    /** The clock is on screen, as the screensaver or as ClockActivity. Main thread only, like the key helper. */
+    static boolean showing;
+    private final long createdAt = android.os.SystemClock.uptimeMillis();
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Random random = new Random();
     private final View content;
@@ -100,7 +103,11 @@ final class ClockScene {
         });
     }
 
+    /** The held Back that started the clock may still be down: its repeats and its release do not end the clock. */
+    boolean startedBy(android.view.KeyEvent event) { return event.getDownTime() < createdAt; }
+
     void start() {
+        showing = true;
         content.setAlpha(0f);
         content.post(() -> {
             placeClock();
@@ -113,6 +120,7 @@ final class ClockScene {
     }
 
     void stop() {
+        showing = false;
         handler.removeCallbacksAndMessages(null);   // the tick and any glow steps still queued
         content.animate().cancel();
         wallpaperGeneration++;   // a decode still running must not attach its picture to a stopped scene
@@ -137,7 +145,9 @@ final class ClockScene {
         } catch (RuntimeException e) {
             return;
         }
-        shamsi.setVisibility(cfg.shamsiDate ? View.VISIBLE : View.GONE);
+        android.content.SharedPreferences choices = ctx.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE);
+        showDates(content, HomeChoices.date(choices, HomeChoices.SCREENSAVER, false, cfg.shamsiDate),
+                HomeChoices.date(choices, HomeChoices.SCREENSAVER, true, cfg.shamsiDate));
         themeWallpaper = cfg.clockWallpaper;
         if (!cfg.clockWallpaper) {
             // clock_glow false: plain black behind the clock (OLED); the clock itself still moves every minute.
@@ -169,6 +179,14 @@ final class ClockScene {
         }
         wallpaperShade = (cfg.clockWallpaperDim * 255 / 100) << 24;
         wallpaperRes = ctx.getResources();
+    }
+
+    /** Shows either date, both, or none in a dream_clock layout; the settings preview uses it too. */
+    static void showDates(View root, boolean gregorian, boolean persian) {
+        root.findViewById(R.id.dreamDate).setVisibility(gregorian ? View.VISIBLE : View.GONE);
+        TextView shamsi = root.findViewById(R.id.dreamShamsi);
+        shamsi.setText(Shamsi.today());
+        shamsi.setVisibility(persian ? View.VISIBLE : View.GONE);
     }
 
     private void loadWallpaper() {

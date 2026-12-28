@@ -16,7 +16,8 @@ When it starts is Android's own "screen off" time. Set it in Launcher settings â
 tools/tv.py 'settings put system screen_off_timeout 600000'
 ```
 
-To see it now, hold the remote's Settings button, if that button is mapped, or use this. Some devices refuse the command without root:
+To see it now, hold Back for one second. On Home that always works. Inside other apps it needs the launcher's key helper (the accessibility
+service `HomeKeyService`) with `key_filter` on, which is the default. Or use this. Some devices refuse the command without root:
 
 ```bash
 tools/tv.py 'cmd dreams start-dreaming'
@@ -27,14 +28,15 @@ start" page belongs to it and disappears too, which is why the launcher has its 
 
 ## Settings
 
-In your `launcher/personal/res/values/config.xml`:
+On the TV, Launcher settings â†’ Date and calendars switches the Gregorian and the Persian calendar on or off, for the screensaver and for Home
+apart. The rest is in your `launcher/personal/res/values/config.xml`:
 
 | Setting | Effect |
 | --- | --- |
 | `latitude`, `longitude` | The weather. Empty: none is fetched or shown |
 | `clock_glow` | `false`: plain black behind the clock while there is no photo |
 | `clock_wallpaper` | Shows Home's wallpaper behind the clock instead of the daily photo |
-| `shamsi_date` | Adds the Solar Hijri date |
+| `shamsi_date` | Adds the Persian (Solar Hijri) date, until you choose on the TV |
 
 ## OLED screens
 

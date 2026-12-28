@@ -75,6 +75,7 @@ public final class LauncherSettingsActivity extends Activity {
                         });
                 s.row(getString(R.string.settings_appearance), null, wallpaperLabel(HomeChoices.wallpaper(choices)),
                         SettingsSheet.Mark.NEXT, () -> s.open(appearance()));
+                s.row(getString(R.string.settings_dates), null, datesSummary(), SettingsSheet.Mark.NEXT, () -> s.open(dates()));
                 s.row(getString(R.string.settings_start_and_home), null, null, SettingsSheet.Mark.NEXT, () -> s.open(start()));
                 s.section(getString(R.string.settings_reset));
                 s.row(getString(R.string.follow_theme), hasOnTvChoices() ? null : getString(R.string.settings_follow_theme_now),
@@ -181,6 +182,29 @@ public final class LauncherSettingsActivity extends Activity {
         };
     }
 
+    /** Which calendars show, for Home and for the screensaver apart; both live in the preview beside them. */
+    private SettingsSheet.Page dates() {
+        return new SettingsSheet.Page(getString(R.string.settings_dates)) {
+            @Override void rows(SettingsSheet s) {
+                for (String place : HomeChoices.DATE_PLACES) {
+                    s.section(getString(HomeChoices.HOME.equals(place) ? R.string.settings_on_home : R.string.settings_on_screensaver));
+                    for (boolean persian : new boolean[]{false, true}) {
+                        boolean on = date(place, persian);
+                        s.row(getString(persian ? R.string.settings_persian : R.string.settings_gregorian), null, onOff(on),
+                                SettingsSheet.Mark.NONE, () -> {
+                                    choices.edit().putBoolean(HomeChoices.dateKey(place, persian), !on).apply();
+                                    changed(); s.refresh();
+                                });
+                    }
+                }
+            }
+            @Override View visual(SettingsSheet s) {
+                return new DatePreview(LauncherSettingsActivity.this, date(HomeChoices.HOME, false), date(HomeChoices.HOME, true),
+                        date(HomeChoices.SCREENSAVER, false), date(HomeChoices.SCREENSAVER, true));
+            }
+        };
+    }
+
     private SettingsSheet.Page start() {
         return new SettingsSheet.Page(getString(R.string.settings_start_and_home)) {
             @Override void rows(SettingsSheet s) {
@@ -265,6 +289,18 @@ public final class LauncherSettingsActivity extends Activity {
         return getString(R.string.settings_for_you_summary, ShelfReader.total(this), ShelfReader.perRow(this));
     }
 
+    private boolean date(String place, boolean persian) {
+        return HomeChoices.date(choices, place, persian, config.shamsiDate);
+    }
+
+    /** The calendars in use, or nothing when Home and the screensaver differ: the page itself shows that. */
+    private String datesSummary() {
+        boolean gregorian = date(HomeChoices.HOME, false), persian = date(HomeChoices.HOME, true);
+        if (gregorian != date(HomeChoices.SCREENSAVER, false) || persian != date(HomeChoices.SCREENSAVER, true)) return null;
+        return getString(gregorian && persian ? R.string.settings_dates_both : gregorian ? R.string.settings_dates_gregorian
+                : persian ? R.string.settings_dates_persian : R.string.off);
+    }
+
     private String wallpaperLabel(String style) {
         return getString(HomeChoices.SOFT.equals(style) ? R.string.settings_wallpaper_soft
                 : HomeChoices.PLAIN.equals(style) ? R.string.settings_wallpaper_plain : R.string.settings_wallpaper_art);
@@ -319,7 +355,10 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private void followTheme() {
-        choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
+        SharedPreferences.Editor edit = choices.edit();
+        for (String place : HomeChoices.DATE_PLACES)
+            edit.remove(HomeChoices.dateKey(place, false)).remove(HomeChoices.dateKey(place, true));
+        edit.remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                 .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY).remove(Config.DOCK_OPACITY_KEY)
                 .remove(OpenOnStart.KEY).remove(HomeChoices.WALLPAPER_KEY).remove(HomeChoices.OLD_IDLE_CLOCK_KEY).commit();
         config = Config.load(this);
@@ -331,6 +370,8 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private boolean hasOnTvChoices() {
+        for (String place : HomeChoices.DATE_PLACES)
+            if (choices.contains(HomeChoices.dateKey(place, false)) || choices.contains(HomeChoices.dateKey(place, true))) return true;
         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)

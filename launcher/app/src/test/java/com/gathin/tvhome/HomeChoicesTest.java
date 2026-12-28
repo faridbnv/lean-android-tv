@@ -17,4 +17,10 @@ public class HomeChoicesTest {
         assertEquals(-1, HomeChoices.indexOf(new int[]{2, 3, 4, 5}, 7));
         assertEquals(-1, HomeChoices.indexOf(HomeChoices.WALLPAPERS, "photo"));
     }
+
+    @Test public void eachPlaceKeepsItsOwnCalendars() {
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (String place : HomeChoices.DATE_PLACES) for (boolean persian : new boolean[]{false, true}) keys.add(HomeChoices.dateKey(place, persian));
+        assertEquals(4, keys.size());
+    }
 }

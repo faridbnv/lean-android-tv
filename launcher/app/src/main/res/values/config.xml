@@ -228,7 +228,7 @@
     <bool name="home_long_press_home">false</bool>
 
     <!-- Show the Solar Hijri (Shamsi) date used in Iran and Afghanistan, e.g. "27 Mehr 1405", after the
-         Gregorian date on Home and under it on the screensaver. -->
+         Gregorian date on Home and under it on the screensaver. Launcher settings, Date and calendars, goes first. -->
     <bool name="shamsi_date">false</bool>
     <!-- Lunisolar (Vietnamese / Chinese / Korean) date under the date; config.json lunar_date, lunar_utc_offset (7, 8 or 9, default by locale). -->
     <bool name="lunar_date">false</bool>

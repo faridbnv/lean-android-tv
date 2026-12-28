@@ -3,6 +3,16 @@
 Versions before 3.4.2 were never published. They are listed so that you can see what was tried and why. "The TV" is a TCL S450G with
 Android 11 and 2 GB of memory. The launcher began as [CleanYourTV](https://github.com/Gathin23/cleanyourtv) 3.1.
 
+## 3.5.0
+
+- Hold Back for one second to start the screensaver, from Home and from inside an app. A short Back works as before and is not delayed.
+  Holding the Settings button no longer does it: that button now always opens the panel
+- Launcher settings → Date and calendars: the Gregorian and the Persian (Solar Hijri) calendar, on or off, for Home and for the screensaver
+  apart. A preview beside the switches shows the result
+- For you brings other suggestions when you come back to Home after ten minutes or more. Before, it showed the top of the same list until
+  an app shared something new, which can take hours. What you have not seen yet comes first. Unfinished titles keep their places
+- New suggestions that arrive while you are in the row now appear as soon as you leave it, not on the next visit to Home
+
 ## 3.4.3
 
 - Pressing Home from two rows down, or Down and Up very quickly, no longer leaves the lower apps on top of For you

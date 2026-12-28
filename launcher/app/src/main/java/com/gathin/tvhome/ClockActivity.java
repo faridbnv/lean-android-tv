@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 
 /**
- * The clock screensaver as an activity: what holding the remote's Settings button starts (Screensaver.start) when
+ * The clock screensaver as an activity: what holding the remote's Back button starts (Screensaver.start) when
  * System UI's "dream now" entry is unavailable, and RemoteKeys' screensaver fallback. Android's own screensaver
  * (ClockDream, the same ClockScene) covers the idle case. Any key returns to Home.
  */
@@ -46,7 +46,7 @@ public class ClockActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         // The key that wakes the clock should not also act on Home, so it is consumed here.
-        if (event.getAction() == KeyEvent.ACTION_UP) finish();
+        if (event.getAction() == KeyEvent.ACTION_UP && !scene.startedBy(event)) finish();
         return true;
     }
 

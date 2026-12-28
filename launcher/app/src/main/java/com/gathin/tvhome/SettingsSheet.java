@@ -72,6 +72,9 @@ final class SettingsSheet extends FrameLayout {
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER_HORIZONTAL);
         visualBox = new FrameLayout(context);
+        // The previews' shadows fall outside both boxes.
+        visualBox.setClipChildren(false);
+        left.setClipChildren(false);
         left.addView(visualBox, new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         caption = text(15, R.string.font_regular, TEXT);
         caption.setSingleLine(false);

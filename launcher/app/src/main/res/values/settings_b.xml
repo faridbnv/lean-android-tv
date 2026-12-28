@@ -36,8 +36,16 @@
     <string name="settings_one_hour" translatable="false">1 hour</string>
     <string name="settings_never" translatable="false">Never</string>
     <string name="settings_screensaver_after" translatable="false">Screensaver starts after</string>
-    <string name="settings_screensaver_after_detail" translatable="false">When the screensaver starts with no remote input.</string>
+    <string name="settings_screensaver_after_detail" translatable="false">Or hold Back for a second.</string>
     <string name="settings_screensaver_after_locked" translatable="false">Android has not allowed the launcher to change this yet.</string>
+    <string name="settings_dates" translatable="false">Date and calendars</string>
+    <string name="settings_gregorian" translatable="false">Gregorian calendar</string>
+    <string name="settings_persian" translatable="false">Persian calendar</string>
+    <string name="settings_dates_both" translatable="false">Gregorian, Persian</string>
+    <string name="settings_dates_gregorian" translatable="false">Gregorian</string>
+    <string name="settings_dates_persian" translatable="false">Persian</string>
+    <string name="settings_on_home" translatable="false">Home</string>
+    <string name="settings_on_screensaver" translatable="false">Screensaver</string>
     <string name="settings_default_home" translatable="false">Default home app</string>
     <string name="sources_button" translatable="false">Choose apps</string>
     <string name="sources_caption" translatable="false">Choose the apps, and how often each one shows.</string>

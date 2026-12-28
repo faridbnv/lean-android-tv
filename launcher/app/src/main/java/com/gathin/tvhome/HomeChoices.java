@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 
 /**
  * Owner choices added with the concept B settings, kept in Config.SETTINGS_NAME beside the older ones: the
- * wallpaper style (Appearance). A missing value keeps the theme's default.
+ * wallpaper style (Appearance) and the dates shown. A missing value keeps the theme's default.
  */
 final class HomeChoices {
     static final String WALLPAPER_KEY = "wallpaper_style";
@@ -18,7 +18,20 @@ final class HomeChoices {
     static final String ART = "art", SOFT = "soft", PLAIN = "plain";
     static final String[] WALLPAPERS = {ART, SOFT, PLAIN};
 
+    /** Date and calendars: the two places that show the date, each with its own choice of calendars. */
+    static final String HOME = "home", SCREENSAVER = "screensaver";
+    static final String[] DATE_PLACES = {HOME, SCREENSAVER};
+
     private HomeChoices() {
+    }
+
+    static String dateKey(String place, boolean persian) {
+        return place + (persian ? "_persian_date" : "_gregorian_date");
+    }
+
+    /** Whether a place shows this calendar's date. Unset: the Gregorian one, and the Persian one if shamsi_date says so. */
+    static boolean date(SharedPreferences prefs, String place, boolean persian, boolean shamsiDate) {
+        return prefs.getBoolean(dateKey(place, persian), !persian || shamsiDate);
     }
 
     static String wallpaper(SharedPreferences prefs) {

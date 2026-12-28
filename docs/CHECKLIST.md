@@ -39,6 +39,7 @@ Copy it, and tick with the owner of the TV beside you.
 ## The screensaver
 
 - [ ] It starts after the time you set, and any button ends it
+- [ ] Back held for one second starts it, from Home and from inside an app. A short Back still goes back
 - [ ] It does **not** start during a film
 - [ ] The right time, date and weather, or no weather
 - [ ] The photo's title and author are shown

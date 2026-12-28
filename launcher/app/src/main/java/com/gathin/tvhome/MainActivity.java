@@ -383,7 +383,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // dock_title false: the name above the dock (and the cinematic lines under it) never shows; the glow
         // still follows the dock.
         if (!cfg.dockTitle) hero.setVisibility(View.GONE);
-        capsule = new Capsule(this, root, cfg.shamsiDate);
+        SharedPreferences choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
+        capsule = new Capsule(this, root, HomeChoices.date(choices, HomeChoices.HOME, false, cfg.shamsiDate),
+                HomeChoices.date(choices, HomeChoices.HOME, true, cfg.shamsiDate));
         raceCalendar = cfg.raceCalendar;
         racePanel = findViewById(R.id.racePanel);
         raceKicker = findViewById(R.id.raceKicker);
@@ -1092,10 +1094,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private boolean handleSettingsKey(KeyEvent event) {
         for (int code : settingsKeycodes) {
             if (event.getKeyCode() != code) continue;
-            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()
-                    && Screensaver.held(event.getDownTime(), event.getEventTime())) {
-                Screensaver.start(this);   // held: the screensaver now
-            } else if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                 if (settingsKeyPanel) togglePanel();
                 else open(systemIntent(Settings.ACTION_SETTINGS));
             }
@@ -1118,6 +1117,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // Vendor keys (TCL Netflix button, 4062) never reach the key services, only the focused window.
         if (event.getKeyCode() >= 1000 && RemoteKeys.handle(this, event, homeAppKeys.get(event.getKeyCode()), null)) return true;
         if (handleSettingsKey(event)) return true;
+        // Without the key helper, a held Back starts the screensaver from Home only, when it is let go.
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()
+                && Screensaver.held(event.getDownTime(), event.getEventTime()) && !HomeKeyService.seesKeys()) {
+            Screensaver.start(this);
+            return true;
+        }
         if (tileMenuEnabled && !reordering && openPopup == null && cardPrompt == null
                 && (forYou == null || !forYou.hasFocus())
                 && event.getKeyCode() == KeyEvent.KEYCODE_MENU) {
