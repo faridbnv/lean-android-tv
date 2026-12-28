@@ -86,7 +86,7 @@ a new launcher it usually has to go too. Two things to know first:
 2. **On Google's own devices it holds the keys for casting.** Without it, phones say "Untrusted device" after the next restart. See
    [CHROMECAST.md](CHROMECAST.md#casting-or-your-own-home).
 
-On our TCL it is off and nothing was lost.
+On our TCL it is off and nothing was lost: its Cast receiver still signs. Ask yours with `tools/cast.py`, before and after a restart.
 
 ## The default launcher
 

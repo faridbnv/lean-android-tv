@@ -46,8 +46,9 @@ that names TCL as an example, and everything about Chromecast as somebody else's
 | `devices/` | A list of apps to switch off and a settings file, per device |
 | `tools/tv.py` | Runs a shell command on the TV |
 | `tools/disable.sh`, `restore.sh`, `check.py` | Switch off a list, undo it, find what came back |
+| `tools/cast.py` | Asks whether phones can cast to the TV; `--repair` for Google's own devices |
 | `tools/privacy.py`, `bench.py`, `adb-closed.py` | Lists reporting apps, measures Home, checks that debugging is closed |
-| `tests/` | Tests of the tools and of the links in the guides |
+| `tests/` | Tests of the tools and of the links in the guides. `emulator-smoke.sh` is for emulators only, never a real TV |
 
 `docs/LAUNCHER.md` says which class does what.
 

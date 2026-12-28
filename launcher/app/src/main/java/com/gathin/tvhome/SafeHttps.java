@@ -14,7 +14,7 @@ import javax.net.ssl.HttpsURLConnection;
  */
 final class SafeHttps {
     /** Identifies the client to public APIs that ask for one (Wikimedia's policy); no device or account data. */
-    static final String USER_AGENT = "lean-android-tv/3.4 (open-source Android TV launcher)";
+    static final String USER_AGENT = "lean-android-tv (open-source Android TV launcher)";
 
     private SafeHttps() {
     }

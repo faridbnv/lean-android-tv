@@ -61,6 +61,22 @@ otherwise the wizard takes Home. After the next restart, phones then say "Untrus
 
 **We suggest A first.** Live with it for some days. It may be all you need, mostly on the HD.
 
+The launcher itself does nothing to casting. What matters is whether the Cast receiver still has its credentials. Ask it, before and after,
+and always after a restart too:
+
+```bash
+tools/cast.py
+```
+
+It needs no adb and changes nothing. With **B** you can bring casting back by hand after each restart of the device:
+
+```bash
+tools/cast.py --repair
+```
+
+That switches the wizard on for a moment, restarts the receiver, waits until it can sign, and switches the wizard off again. It is the way
+the contributors described, made into one command. **We have tried it only against a pretend TV**, not on a Google device.
+
 For D, put this in your `config.xml`, install with `STOCK_LAUNCHER=none` and `HOME_KEY_SERVICE=1`. The script then stops at its Home
 check before it reaches the button helper, so switch that on by hand as the comments in `HomeKeyService.java` show:
 
@@ -99,12 +115,12 @@ Nothing here is measured. It is where we would look first, in this order.
    chosen for a TCL whose own task killer acts at 240 MB. Watch it on yours.
 4. **Smoothness.** Measure before you change anything ([MEMORY-AND-SPEED.md](MEMORY-AND-SPEED.md)). These chips may not need our tricks. Android's
    animations were already at half length on this build.
-5. **Android 14.** Test especially: starting apps with the remote's buttons, the screensaver starting and ending, Now playing, and the button
-   helper after a restart.
+5. **Android 14.** What is different there is in [PORTING.md](PORTING.md#android-versions). Test especially: starting apps with the remote's
+   buttons, the screensaver starting and ending, Now playing, and the button helper after a restart.
 6. **Screensaver.** After `dreamx` is off, choose the new one with the command in [SCREENSAVER.md](SCREENSAVER.md). On an OLED TV read
    its note on burn-in: a stick can be connected to any kind of screen.
 
 ## What to test afterwards
 
-Casting from a phone and from a tablet, after a restart too. The Assistant button. The sound and power buttons for the TV. YouTube and Netflix
+`tools/cast.py`, then casting from a phone and from a tablet, both after a restart too. The Assistant button. The sound and power buttons for the TV. YouTube and Netflix
 buttons. Typing with the on-screen keyboard. Wi-Fi after pulling out the power plug. Then the whole [CHECKLIST.md](CHECKLIST.md).

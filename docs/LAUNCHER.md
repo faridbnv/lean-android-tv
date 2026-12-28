@@ -5,7 +5,7 @@ A plain Java Android app, about 700 KB when built, with two small AndroidX libra
 
 ## What the owner sees
 
-- **Dock**: the apps you chose, at the bottom. Hold OK on one for Replace, Move, App info and Restart app. Down shows all other apps.
+- **Dock**: the apps you chose, at the bottom. Hold OK on one for Replace, Move, App info and Restart app (from Android 14 it opens App info, where you choose Force stop). Down shows all other apps.
 - **For you**: one row above the dock, 6 suggestions unless you choose more. The one in focus fills the screen with its picture, title, source, and time
   left if you did not finish it. Hold OK to pin or hide one.
 - **Apps in For you**: the icon with three sliders above the row. Each app that shares suggestions is listed, and **new ones start switched
@@ -81,7 +81,8 @@ fixed for that size. If `wm size` and `wm density` give something else (width ×
 - **Another language**: texts we added are English only so far (`np_*` and `edit_*` in `now_playing.xml`, and others in
   `strings.xml`). The older ones exist in many languages.
 - **The remote**: see step 9 in [PORTING.md](PORTING.md#9-permissions-and-buttons).
-- **Android 12 to 14**: written and tested on 11. Look first at button services, starting apps from them, and the screensaver.
+- **Other Android versions**: used every day on 11, only started on emulators for the others. See [PORTING.md](PORTING.md#android-versions). Look first
+  at button services, starting apps from them, and the screensaver.
 
 ## Known limits
 

@@ -53,6 +53,7 @@
     <string name="sources_app_caption" translatable="false">How often should its suggestions appear, and from which of its categories?</string>
     <string name="edit_tag" translatable="false">Editing</string>
     <string name="tile_restart" translatable="false">Restart app</string>
+    <string name="tile_restart_by_hand" translatable="false">Choose Force stop, then open the app again.</string>
     <string name="tile_restart_hint" translatable="false">%1$s stuck? Hold OK on its tile to restart it.</string>
     <string name="apps_back_one" translatable="false">%1$s is on again</string>
     <string name="apps_back_many" translatable="false">%1$d apps are on again</string>

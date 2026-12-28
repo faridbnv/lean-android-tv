@@ -3,6 +3,14 @@
 Versions before 3.4.2 were never published. They are listed so that you can see what was tried and why. "The TV" is a TCL S450G with
 Android 11 and 2 GB of memory. The launcher began as [CleanYourTV](https://github.com/Gathin23/cleanyourtv) 3.1.
 
+## 3.5.1
+
+- `tools/cast.py` says whether phones can cast to the TV, by asking its Cast receiver what a phone asks. `--repair` brings casting back on
+  Google's own devices when the setup wizard is off. The question was tried on the TCL and on another Cast device, the repair on neither
+- Android 14: opening the player from Now playing no longer depends on whether that app is in the background
+- Android 14: "Restart app" did nothing, because Android no longer lets an app end another one. It now opens App info with a hint
+- CI starts the launcher on emulators with Android TV 8, 9, 11, 12, 13 and 14, and PORTING.md explains which version numbers matter
+
 ## 3.5.0
 
 - Hold Back for one second to start the screensaver, from Home and from inside an app. A short Back works as before and is not delayed.

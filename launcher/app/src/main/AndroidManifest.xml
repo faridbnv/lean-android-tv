@@ -12,8 +12,9 @@
     <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
     <!-- For you thumbnails, screensaver photos and weather, HTTPS only (SafeHttps); no accounts or analytics. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- "Restart app" in a tile's menu ends that one app when it hangs, only when the owner asks. Never used on its own. -->
-    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <!-- "Restart app" in a tile's menu ends that one app when it hangs, only when the owner asks. Never used on its own.
+         From Android 14 it no longer reaches other apps, and the menu opens App info instead. -->
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" android:maxSdkVersion="33" />
     <!-- AppsBack: an app the owner switched off usually has no tile, so Home could not see it come back without this. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />

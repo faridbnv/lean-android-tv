@@ -634,7 +634,8 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   `devices/google-chromecast-gtv-4k/` list was made on. YouTube on the phone says "Untrusted device.
   ... couldn't be verified", and logcat repeats `cast_ClientAuthCredsProvisioning: Loading factory
   credentials for 1P device`, `Failed to find provider info for ...CastInfoProvider` and
-  `cast_shell: No private key, hence empty signature`. The Cast receiver
+  `cast_shell: No private key, hence empty signature`. `tools/cast.py` asks the receiver the same
+  question as the phone and says so without one. The Cast receiver
   (`com.google.android.apps.mediashell`) loads its factory device credentials from a content provider
   inside setupwraith (`...tv.setupwraith.libs.castinfo.CastInfoProvider`), so disabling the wizard
   takes the credentials with it. Re-enable it and within a minute the log shows

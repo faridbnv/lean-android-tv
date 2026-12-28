@@ -24,7 +24,7 @@ another TV, box or stick, such as a Chromecast with Google TV.
 | --- | --- |
 | TCL S450G, Android TV 11, 2 GB | Used every day. Everything in this repository was made and measured on it |
 | Chromecast with Google TV 4K and HD, Google TV Streamer | **Not tried by us.** The lists come from CleanYourTV's contributors, who tried them with the original launcher. Our launcher should build for them, but expect to adjust it |
-| Any other Android TV, 8.0 or newer | Not tried. Start with [PORTING.md](docs/PORTING.md) |
+| Any other Android TV, 8.0 or newer | Not tried on a real one; the launcher starts on emulators with Android TV 8 to 14. Start with [PORTING.md](docs/PORTING.md) |
 
 ## Start here
 

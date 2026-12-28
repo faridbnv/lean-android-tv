@@ -1,5 +1,6 @@
 package com.gathin.tvhome;
 
+import android.app.ActivityOptions;
 import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
@@ -11,6 +12,7 @@ import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -247,12 +249,19 @@ final class NowPlaying {
         if (track == null) return false;
         try {
             PendingIntent player = track.controller.getSessionActivity();
-            if (player != null) try { player.send(); return true; } catch (PendingIntent.CanceledException ignored) { }
+            if (player != null) try { send(player); return true; } catch (PendingIntent.CanceledException ignored) { }
             String pkg = track.controller.getPackageName();
             Intent intent = context.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
             if (intent == null) intent = context.getPackageManager().getLaunchIntentForPackage(pkg);
             if (intent != null) { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true; }
         } catch (RuntimeException ended) { return false; }
         return false;
+    }
+
+    /** From Android 14 a player that is in the background only opens when the sender, Home on screen, lends it its right to. */
+    private static void send(PendingIntent player) throws PendingIntent.CanceledException {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) { player.send(); return; }
+        player.send(ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(
+                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle());
     }
 }

@@ -2695,14 +2695,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (LibraryApps.save(this, pkg, false)) reloadApps(false);
             else Toast.makeText(this, R.string.library_save_failed, Toast.LENGTH_LONG).show();
         });
+        // Some firmware has no App info page at all; a row that only toasts "can't open" helps nobody.
+        Intent info = SystemSettings.appInfo(this, pkg);
         // For an app that hangs: with Home in front it is a background app, which Android lets any app end. A plain
-        // relaunch only brings the same stuck process back.
-        menu.add(getString(R.string.tile_restart), () -> {
+        // relaunch only brings the same stuck process back. From Android 14 an app may end only itself, so there the
+        // owner does it, on the App info page.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) menu.add(getString(R.string.tile_restart), () -> {
             getSystemService(ActivityManager.class).killBackgroundProcesses(pkg);
             handler.postDelayed(() -> { if (inFront) adapter.launch(key); }, 400);
         });
-        // Some firmware has no App info page at all; a row that only toasts "can't open" helps nobody.
-        Intent info = SystemSettings.appInfo(this, pkg);
+        else if (info != null) menu.add(getString(R.string.tile_restart), () -> {
+            Toast.makeText(this, R.string.tile_restart_by_hand, Toast.LENGTH_LONG).show();
+            open(info);
+        });
         if (info != null) menu.add(getString(R.string.library_app_info), () -> open(info));
         showMenu(menu, card);
     }

@@ -7,6 +7,7 @@ Copy it, and tick with the owner of the TV beside you.
 - [ ] The owner knows what will change and what might be lost: suggestions of Google's Home, profiles, casting on Google devices
 - [ ] Nobody is watching
 - [ ] Backup made ([how](PORTING.md#3-write-down-how-the-tv-is-now)), and it is not empty
+- [ ] `tools/cast.py` run once, if casting is used
 - [ ] Android version, exact build, memory and free storage written down
 - [ ] You know who is Home, who else could be, and who owns the Wi-Fi
 - [ ] You know how to restart and reset the device without its Home screen
@@ -19,7 +20,7 @@ Copy it, and tick with the owner of the TV beside you.
 - [ ] Every streaming app starts and plays, with sound
 - [ ] The remote: arrows, OK, Back, Home, sound, mute, power, voice, app buttons
 - [ ] HDMI inputs, tuner and sound bar, if there are any
-- [ ] Casting from a phone, if it is used
+- [ ] Casting, if it is used: `tools/cast.py` says that the receiver signs, and a phone plays something. Both after a restart too
 - [ ] On-screen keyboard
 - [ ] Play Store opens
 - [ ] `pm list packages -d` shows what you meant, and nothing else

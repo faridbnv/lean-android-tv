@@ -10,7 +10,7 @@ Things that went wrong, or nearly did, and what to do instead. **TCL** marks wha
 | Old Home off before the new one works: black screen | Install, open, test, then switch off. `build-and-install.sh` keeps that order |
 | Setup wizard left on after Google's Home is off: it takes over Home and may crash in a loop (reported, Google TV 14) | Switch it off as well, after the next line |
 | Setup wizard switched off while it owns the Wi-Fi: the network is deleted, and adb with it (reported on Chromecasts) | Check `dumpsys wifi \| grep -o 'cname=[^ ]*'`. Forget and rejoin the network first |
-| Setup wizard off on a Google device: casting stops after the next restart (reported) | Choose first: [CHROMECAST.md](CHROMECAST.md#casting-or-your-own-home) |
+| Setup wizard off on a Google device: casting stops after the next restart (reported) | Choose first: [CHROMECAST.md](CHROMECAST.md#casting-or-your-own-home). `tools/cast.py` shows it before a phone does |
 | A core package switched off: the TV may not start (reported) | [The list](SWITCHING-OFF.md#never). The tool refuses the ones it knows |
 | `pm uninstall --user 0` on a system app: hard to get back | Only ever `pm disable-user` |
 | `set-home-activity` answers "Success" and changes nothing | Ask who is Home afterwards, and restart once |
@@ -83,6 +83,7 @@ See also [the numbers that mislead](MEMORY-AND-SPEED.md#numbers-that-mislead).
 | Dropping pictures to save memory makes every return to Home slow | Drop only when it is really tight |
 | The screensaver in its own process crashes on Android 11 | Same process |
 | From SDK 30, apps cannot see other apps without `<queries>` or `QUERY_ALL_PACKAGES` | Declare it, and test with an app that has no tile |
+| From Android 14, an app cannot end another one, and a player in the background opens only if the app on screen lends it its right to (`NowPlaying.send`) | Read "behavior changes" for every version you say you support |
 | Drawing 4K pictures for a 1080p interface | Load the size you show |
 | Text set to one direction: titles in other scripts look broken | Let the first strong letter decide |
 | Old time-zone data on a TV can show the wrong hour for places that changed their rules | Compare with a phone. Choose another zone with the same time |

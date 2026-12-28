@@ -4,6 +4,7 @@ plugins {
 
 android {
     namespace 'com.gathin.tvhome'
+    // What the app is built with, not what the TV must run: any Android from minSdk up. docs/PORTING.md#android-versions
     compileSdk 34
 
     defaultConfig {
@@ -12,7 +13,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 10
-        versionName '3.5.0'
+        versionName '3.5.1'
     }
 
     buildTypes {

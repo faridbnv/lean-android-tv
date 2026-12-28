@@ -25,6 +25,29 @@ opens, and restart the TV. Do [SWITCHING-OFF.md](SWITCHING-OFF.md) first and loo
 
 You need Android TV 8.0 (SDK 26) or newer for the launcher. It cannot help if the maker blocks installing apps over adb.
 
+### Android versions
+
+The same app runs on all of them, and you need no other build for another version. Three numbers in `launcher/app/build.gradle` look as if they
+must match your TV. They need not:
+
+| Number | Meaning | Change it? |
+| --- | --- | --- |
+| `minSdk 26` | The oldest Android it installs on. The install script asks the TV first | No: older ones lack what the code uses |
+| `compileSdk 34` | What it is built with. Your computer needs this SDK platform, whatever the TV runs | Only together with the Gradle plugin |
+| `targetSdk 34` | Which of Android's rules it was written for. Newer versions keep those rules for it | Not without testing. 35 and 36 change how windows and the Back button work |
+
+What differs on the TV, which the app looks up by itself:
+
+| From | What changes |
+| --- | --- |
+| Android 9 | The remote action `sleep` works. Before, it does nothing |
+| Android 10 | The Persian font. Before, Android's own |
+| Android 14 | "Restart app" opens the App info page, where you choose Force stop: Android no longer lets an app end another one |
+| Android 14 | Android no longer says that memory is running low, so Home keeps its pictures until it is itself in the background |
+
+Every change is started on emulators with Android TV 8, 9, 11, 12, 13 and 14 (`tests/emulator-smoke.sh`): Home comes up, takes keys and comes
+back from another app. That says nothing about speed, a maker's own changes, casting or a real remote.
+
 ## 2. Connect
 
 1. On the TV: Settings → System → About → press OK on "Android TV OS build" seven times. Developer options appear.
@@ -61,6 +84,7 @@ Then answer these. They decide everything that follows:
 | Memory? | `grep -e MemTotal -e MemAvailable /proc/meminfo` | Under 2 GB, be strict about what runs |
 | Free storage? | `df -h /data` | Installing and updating need room |
 | Screen as apps see it? | `wm size; wm density` | The layout is designed for 1920×1080 at density 320 (960×540 dp) |
+| Can phones cast to it? | `tools/cast.py`, on your computer | To compare with later |
 | Which app is Home? | `cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME` | That one must be replaced last |
 | Which apps could be Home? | the `query-activities` line above | A setup wizard among them is a trap |
 | Who owns the Wi-Fi? | `dumpsys wifi \| grep -o 'cname=[^ ]*'` | If it says `setupwraith`, switching that off deletes your Wi-Fi |
